@@ -1,0 +1,30 @@
+[project]
+name = "song-downloader"
+version = "0.1.0"
+description = "YouTube music downloader CLI powered by yt-dlp's Python API."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "mutagen>=1.47.0",
+  "pydantic>=2.11.0",
+  "yt-dlp>=2025.1.15",
+]
+
+[project.scripts]
+download = "song_downloader.cli.entrypoint:main"
+
+[dependency-groups]
+dev = [
+  "pytest>=8.3.5",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/song_downloader"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
